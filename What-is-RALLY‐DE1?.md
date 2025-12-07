@@ -1,0 +1,1 @@
+The team's goal is to design a version of the 1980 maze chase video game Rally-X on the DE1-SoC, aptly named Rally-DE1.
