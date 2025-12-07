@@ -1,5 +1,3 @@
-
-A description of your design in a form that people who aren’t familiar with the work can understand how the design was achieved. Imagine one of your classmates was to use your project and extend it. What would they need to know about how you built your project?
 # **Game States and Level Selection**
 The team's version of the Rally-X game has four game state: idle, playing, win and lose. The idle state is the start screen of the game, where the player proceeds to pick the level that they wish to play using the DE1-SoC switches. Once a switch has been flipped, the screen transitions to the level that the player selected.
 
