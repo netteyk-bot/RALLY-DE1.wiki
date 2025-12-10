@@ -1,9 +1,28 @@
 # **VGA and Visual Output**
-The team outputs the game to the monitor via VGA using code provided by Dr. Jamieson (Jamieson, P. vga_driver HDL [HDL]. https://miamioh.instructure.com/courses/237581/files/folder/PROJECT). The code provided sets the pixel limits, width and height of the display. This is done using HA_END and VA_END, which defines the horizontal limit for active pixels, HS_STA and VS_STA, which is a set number of pixels after the horizontal and vertical active pixel limits respectively and defines the sync time. HS_END and VS_END define the end of the sync pixels and are a set number of pixels from HS_STA and VS_STA, and the WIDTH and HEIGHT define the horizontal and vertical pixel count.
-, which is 640 x 480 pixels for the VGA, then sets the vertical and horizontal syncs , and then assigns the active pixels for the VGA. 
+The team outputs the game to the monitor via VGA using code provided by Dr. Jamieson (Jamieson, P. vga_driver HDL [HDL]. https://miamioh.instructure.com/courses/237581/files/folder/PROJECT). The code provided sets the pixel limits, width and height of the display. This is done using `HA_END` and `VA_END`, which defines the horizontal limit for active pixels (called "active" video in Figure 1), as well as `HS_STA` and `VS_STA`, which define the sync times (H sync and V sync in Figure 1) and start after the corresponding front porches. `HS_END` and `VS_END` define the end of the sync, and the `WIDTH` and `HEIGHT` define the horizontal and vertical pixel count, which is 799 for horizontal and 524 for vertical.
+
+<img width="598" height="526" alt="image" src="https://github.com/user-attachments/assets/d151f4fd-5d6c-40cb-bea7-f334499c53e2" />
+
+**Figure 1**
+
+Once the horizontal and vertical timings have been created, as seen in Figure 2, the program sets the hsync and vsync using the `HS_STA`, `HS_END`, `VS_STA` and `VS_END`, which can be seen in Figure 3. The `VGA_BLANK_N` and `VGA_SYNC_N` signals are also set in Figure 3, and are control signals for the VGA. The `BLANK` signal ignores the RGB signals from the VGA if it is low.
+
+<img width="486" height="148" alt="image" src="https://github.com/user-attachments/assets/1531cfc3-75b9-4f26-aaa4-3afcbb5906eb" />
+
+**Figure 2**
+
+<img width="389" height="112" alt="image" src="https://github.com/user-attachments/assets/2a5a22b1-3bd9-4f3d-b096-8d067a736916" />
+
+**Figure 3**
+
+The sequential block of the program creates a VGA clock by dividing the 50 MHz FPGA clock in half to get a 25 MHz clock, close enough to the VGA's 25.1 MHz clock to work with minimal issues. The program continues by drawing the x and y pixels if and only if the current pixel is within the `WIDTH` and `HEIGHT` values. Both of these can be seen in Figure 4:
+
+<img width="377" height="413" alt="image" src="https://github.com/user-attachments/assets/b0837b0d-8c59-4521-8d83-4cc317f93195" />
+
+**Figure 4**
 
 # **Game States and Level Selection**
-The team's version of the Rally-X game has four game state: idle, playing, win and lose. The idle state is the start screen of the game, where the player proceeds to pick the level that they wish to play using the DE1-SoC switches. Once a switch has been flipped, the screen transitions to the level that the player selected.
+The team's version of the Rally-X game has four game states: idle, playing, win and lose. The idle state is the start screen of the game, where the player proceeds to pick the level that they wish to play using the DE1-SoC switches. Once a switch has been flipped, the screen transitions to the level that the player selected.
 
 # **Map**
 The map was created by dividing the screen into a grid. In the horizontal direction, the grid is divided into 20 blocks of 32 pixels each, and in the vertical direction, it is divided into 15 blocks of 32 pixels each. This was accomplished by creating two wires, gx and gy, and assigning them the first five bits of the x and y value of the pixel position, essentially dividing the number by 32. This creates the grid as described. Each grid position can either be a wall, a flag or a road. 
