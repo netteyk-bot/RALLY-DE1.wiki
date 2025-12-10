@@ -62,6 +62,8 @@ In the case of walls, the game checks the player's current x pixel and y pixel, 
 
 <img width="580" height="399" alt="image" src="https://github.com/user-attachments/assets/a5cb5575-f521-40f2-9620-3bdd06256dc5" />
 
+<img width="310" height="205" alt="image" src="https://github.com/user-attachments/assets/80700e25-347f-4569-9627-bf7e2811e773" />
+
 The code snippet also shows examples of the levels that the teams designed using the grid system. The first level is a simple one with a wall down the middle and an "exit" at the top and bottom of it, seen below:
 
 ![IMG_2971](https://github.com/user-attachments/assets/7aa73d73-5f4b-4461-aebe-41c63a094a84)
