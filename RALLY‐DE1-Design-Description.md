@@ -1,3 +1,7 @@
+# **VGA and Visual Output**
+The team outputs the game to the monitor via VGA using code provided by Dr. Jamieson (Jamieson, P. vga_driver HDL [HDL]. https://miamioh.instructure.com/courses/237581/files/folder/PROJECT). The code provided sets the pixel limits, width and height of the display. This is done using HA_END and VA_END, which defines the horizontal limit for active pixels, HS_STA and VS_STA, which is a set number of pixels after the horizontal and vertical active pixel limits respectively and defines the sync time. HS_END and VS_END define the end of the sync pixels and are a set number of pixels from HS_STA and VS_STA, and the WIDTH and HEIGHT define the horizontal and vertical pixel count.
+, which is 640 x 480 pixels for the VGA, then sets the vertical and horizontal syncs , and then assigns the active pixels for the VGA. 
+
 # **Game States and Level Selection**
 The team's version of the Rally-X game has four game state: idle, playing, win and lose. The idle state is the start screen of the game, where the player proceeds to pick the level that they wish to play using the DE1-SoC switches. Once a switch has been flipped, the screen transitions to the level that the player selected.
 
