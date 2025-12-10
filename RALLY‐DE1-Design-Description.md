@@ -55,9 +55,21 @@ The map was created by dividing the screen into a grid. In the horizontal direct
 
 <img width="455" height="47" alt="image" src="https://github.com/user-attachments/assets/95685a27-19ed-4654-ab5d-fda381d310dc" />
 
+Each grid position can either be a wall, a flag or a road.
 
-Each grid position can either be a wall, a flag or a road. 
+## Walls and Hard-Coded Levels 
 In the case of walls, the game checks the player's current x pixel and y pixel, as well as the x pixel + player length and y pixel + player length, and then checks the player's "requested direction", which is obtained when the player pushes one of the movement buttons. If there is a wall in the player's requested direction, then the player is unable to move in that direction.
+
+<img width="580" height="399" alt="image" src="https://github.com/user-attachments/assets/a5cb5575-f521-40f2-9620-3bdd06256dc5" />
+
+The code snippet also shows examples of the levels that the teams designed using the grid system. The first level is a simple one with a wall down the middle and an "exit" at the top and bottom of it, seen below:
+
+
+
+The second level is a slightly more complex one, and resembles a simple maze. It can be seen below:
+
+
+
 In the case of flags, the game checks if the player's grid position overlaps with the flag position, which are hard-coded into the program. If they do overlap, then the player collects the flag, the game sends a 1 bit signal to a position in a bitmap that corresponds to that flag's position, and the flag stops getting drawn. Once all the flags have been collected, the bitmap will correspond to a matching bitmap in an if-statement, and an `all_flags` signal gets sent indicating that the level is complete.
 
 # **Movement**
