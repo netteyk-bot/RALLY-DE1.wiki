@@ -60,7 +60,7 @@ Each grid position can either be a wall, a flag or a road.
 ## Walls and Hard-Coded Levels 
 In the case of walls, the game checks the player's current x pixel and y pixel, as well as the x pixel + player length and y pixel + player length, and then checks the player's "requested direction", which is obtained when the player pushes one of the movement buttons. If there is a wall in the player's requested direction, then the player is unable to move in that direction.
 
-<img width="580" height="399" alt="image" src="https://github.com/user-attachments/assets/a5cb5575-f521-40f2-9620-3bdd06256dc5" />
+<img width="574" height="92" alt="image" src="https://github.com/user-attachments/assets/329d9c38-567b-4c3a-838f-a71353a43834" />
 
 <img width="310" height="205" alt="image" src="https://github.com/user-attachments/assets/80700e25-347f-4569-9627-bf7e2811e773" />
 
