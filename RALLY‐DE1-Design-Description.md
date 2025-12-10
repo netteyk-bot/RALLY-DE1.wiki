@@ -24,10 +24,41 @@ The sequential block of the program creates a VGA clock by dividing the 50 MHz F
 # **Game States and Level Selection**
 The team's version of the Rally-X game has four game states: idle, playing, win and lose. The idle state is the start screen of the game, where the player proceeds to pick the level that they wish to play using the DE1-SoC switches. Once a switch has been flipped, the screen transitions to the level that the player selected.
 
+These states are controlled by a finite state machine, with one sequential block controlling the state change with the clock, and one combinational block controlling state changes with various if statements.
+
+## Idle State
+In the Idle state, the program sets a reg called `game_active` to zero. The program also checks if a level has been selected using the level_sw switches, and then sets the state to Play if it has. It also selects a level id based on the switch.
+
+<img width="194" height="158" alt="image" src="https://github.com/user-attachments/assets/93375951-beb7-45d0-a7d4-fd8b04a6ecfa" />
+
+
+## Play State
+In the Play state, the program sets the value of `game_active` to one, indicating that the player is currently on a level. This reg will be used in other parts of the program. The level id is set here based on what switch is flipped, and if none of the switches are flipped, level_sw has a value of zero, and the program reverts to the Idle state. There are two other inputs in the program, `all_flags` and `time_out`, which are assigned a value of one (outside of the finite state machine) when the player collects all the flags or runs out of time, respectively. If `all_flags` has a value of one, the program transitions to the Win state, and if `time_out` has a value of one, then the program transitions to the Lose state.
+
+<img width="178" height="245" alt="image" src="https://github.com/user-attachments/assets/7d93e458-34a2-4a56-b818-16cb2aad969e" />
+
+## Win State
+In the Win state, `game_active` is set to zero and it remains in the win state until the level switches are all set to zero. Once this is done, the game transitions back to the Idle state.
+
+<img width="163" height="88" alt="image" src="https://github.com/user-attachments/assets/9ce8a619-61b0-4acb-85dd-3b4f9f186231" />
+
+## Lose State
+In the Lose state, `game_active` is set to zero and it remains in the lose state until the level switches are all set to zero. Once this is done, the game transitions back to the Idle state.
+
+<img width="162" height="92" alt="image" src="https://github.com/user-attachments/assets/67484283-2cd7-4259-8aaa-a4bf232a744a" />
+
+## Default State
+The default state sets `game_active` to zero and transitions to the Idle state.
+
 # **Map**
-The map was created by dividing the screen into a grid. In the horizontal direction, the grid is divided into 20 blocks of 32 pixels each, and in the vertical direction, it is divided into 15 blocks of 32 pixels each. This was accomplished by creating two wires, gx and gy, and assigning them the first five bits of the x and y value of the pixel position, essentially dividing the number by 32. This creates the grid as described. Each grid position can either be a wall, a flag or a road. 
+The map was created by dividing the screen into a grid. In the horizontal direction, the grid is divided into 20 blocks of 32 pixels each, and in the vertical direction, it is divided into 15 blocks of 32 pixels each. This was accomplished by creating two wires, gx and gy, and assigning them the first five bits of the x and y value of the pixel position, essentially dividing the number by 32. This creates the grid as described. 
+
+<img width="455" height="47" alt="image" src="https://github.com/user-attachments/assets/95685a27-19ed-4654-ab5d-fda381d310dc" />
+
+
+Each grid position can either be a wall, a flag or a road. 
 In the case of walls, the game checks the player's current x pixel and y pixel, as well as the x pixel + player length and y pixel + player length, and then checks the player's "requested direction", which is obtained when the player pushes one of the movement buttons. If there is a wall in the player's requested direction, then the player is unable to move in that direction.
-In the case of flags, the game checks if the player's grid position overlaps with the flag position, which are hard-coded into the program. If they do overlap, then the player collects the flag, the game sends a 1 bit signal to a position in a bitmap that corresponds to that flag's position, and the flag stops getting drawn. Once all the flags have been collected, the bitmap will correspond to a matching bitmap in an if-statement, and an "all_flags" signal gets sent indicating that the level is complete.
+In the case of flags, the game checks if the player's grid position overlaps with the flag position, which are hard-coded into the program. If they do overlap, then the player collects the flag, the game sends a 1 bit signal to a position in a bitmap that corresponds to that flag's position, and the flag stops getting drawn. Once all the flags have been collected, the bitmap will correspond to a matching bitmap in an if-statement, and an `all_flags` signal gets sent indicating that the level is complete.
 
 # **Movement**
 The player moves using the DE1-SoC keys. KEY[0] moves the player **BLANK**, KEY[1] moves the player **BLANK**, KEY[2] moves the player **BLANK** and KEY[3] moves the player **BLANK**. When one of the keys is pressed, the player keeps moving in the selected direction until they reach a wall or until they press another key to change direction. In the first case, the player stops moving when they collide with the wall. In the second case, the player starts moving in the selected direction when they reach the next grid location.
