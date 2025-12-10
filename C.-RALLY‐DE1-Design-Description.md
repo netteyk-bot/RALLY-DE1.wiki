@@ -64,13 +64,17 @@ In the case of walls, the game checks the player's current x pixel and y pixel, 
 
 The code snippet also shows examples of the levels that the teams designed using the grid system. The first level is a simple one with a wall down the middle and an "exit" at the top and bottom of it, seen below:
 
-
+![IMG_2971](https://github.com/user-attachments/assets/7aa73d73-5f4b-4461-aebe-41c63a094a84)
 
 The second level is a slightly more complex one, and resembles a simple maze. It can be seen below:
 
+![IMG_2972](https://github.com/user-attachments/assets/d85406c9-c001-4897-bc9a-49c1925d231f)
 
+The team added a significantly more complex map, which can be seen below:
+
+![IMG_2973](https://github.com/user-attachments/assets/2bdc95a8-a1e7-44e5-a51b-e8723fbe449a)
 
 In the case of flags, the game checks if the player's grid position overlaps with the flag position, which are hard-coded into the program. If they do overlap, then the player collects the flag, the game sends a 1 bit signal to a position in a bitmap that corresponds to that flag's position, and the flag stops getting drawn. Once all the flags have been collected, the bitmap will correspond to a matching bitmap in an if-statement, and an `all_flags` signal gets sent indicating that the level is complete.
 
 # **Movement**
-The player moves using the DE1-SoC keys. KEY[3] moves the player **UP**, KEY[2] moves the player **DOWN**, KEY[1] moves the player **LEFT** and KEY[0] moves the player **RIGHT**. When one of the keys is pressed, the player keeps moving in the selected direction until they reach a wall or until they press another key to change direction. In the first case, the player stops moving when they collide with the wall. In the second case, the player starts moving in the selected direction when they reach the next grid location, assuming the move is not blocked by a wall.
+The player moves using the DE1-SoC keys. KEY[3] moves the player Up, KEY[2] moves the player Down, KEY[1] moves the player Left and KEY[0] moves the player Right. When one of the keys is pressed, the player keeps moving in the selected direction until they reach a wall or until they press another key to change direction. In the first case, the player stops moving when they collide with the wall. In the second case, the player starts moving in the selected direction when they reach the next grid location, assuming the move is not blocked by a wall.
