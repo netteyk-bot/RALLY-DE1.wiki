@@ -1,1 +1,1 @@
-This page will hold the citations used for the project.
+The main resource used was Dr. Peter Jamieson's vga_driver file, which can be found in the VGA_ON_DE1_SOC_2024 zip file here: https://miamioh.instructure.com/courses/237581/files/folder/PROJECT
