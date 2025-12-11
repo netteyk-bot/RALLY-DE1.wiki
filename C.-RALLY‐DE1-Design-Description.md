@@ -80,3 +80,6 @@ In the case of flags, the game checks if the player's grid position overlaps wit
 
 # **Movement**
 The player moves using the DE1-SoC keys. KEY[3] moves the player Up, KEY[2] moves the player Down, KEY[1] moves the player Left and KEY[0] moves the player Right. When one of the keys is pressed, the player keeps moving in the selected direction until they reach a wall or until they press another key to change direction. In the first case, the player stops moving when they collide with the wall. In the second case, the player starts moving in the selected direction when they reach the next grid location, assuming the move is not blocked by a wall.
+
+# **Timer/Fuel**
+The program has a timer which is represented by a fuel gauge and lasts approximately 24 seconds. The fuel gauge starts at full and is represented by a block of 96 pixels. For every 0.25 seconds, the block decreases in length by one pixel until it reaches zero, at which point `time_out` is turned to one and the game goes into the Lose state.
